@@ -1,0 +1,110 @@
+{
+  "title": "不動心館",
+  "members": [
+    {
+      "name": "Master Tanaka",
+      "category": "dan",
+      "rank": 5
+    },
+    {
+      "name": "Sensei Yamamoto",
+      "category": "dan",
+      "rank": 4
+    },
+    {
+      "name": "Sensei Suzuki",
+      "category": "dan",
+      "rank": 4
+    },
+    {
+      "name": "Instructor Watanabe",
+      "category": "dan",
+      "rank": 3
+    },
+    {
+      "name": "Instructor Ito",
+      "category": "dan",
+      "rank": 3
+    },
+    {
+      "name": "Instructor Nakamura",
+      "category": "dan",
+      "rank": 3
+    },
+    {
+      "name": "Instructor Kobayashi",
+      "category": "dan",
+      "rank": 3
+    },
+    {
+      "name": "Senior Student Kato",
+      "category": "dan",
+      "rank": 2
+    },
+    {
+      "name": "Senior Student Saito",
+      "category": "dan",
+      "rank": 2
+    },
+    {
+      "name": "Senior Student Mori",
+      "category": "dan",
+      "rank": 2
+    },
+    {
+      "name": "Senior Student Hayashi",
+      "category": "dan",
+      "rank": 2
+    },
+    {
+      "name": "Senior Student Aoki",
+      "category": "dan",
+      "rank": 2
+    },
+    {
+      "name": "Student Fujita",
+      "category": "dan",
+      "rank": 1
+    },
+    {
+      "name": "Student Matsumoto",
+      "category": "dan",
+      "rank": 1
+    },
+    {
+      "name": "Student Kimura",
+      "category": "dan",
+      "rank": 1
+    },
+    {
+      "name": "Student Ishida",
+      "category": "dan",
+      "rank": 1
+    },
+    {
+      "name": "Student Ogawa",
+      "category": "dan",
+      "rank": 1
+    },
+    {
+      "name": "Student Takahashi",
+      "category": "dan",
+      "rank": 1
+    },
+    {
+      "name": "Junior Student Sato",
+      "category": "kyu",
+      "rank": 1
+    },
+    {
+      "name": "Junior Student Yamada",
+      "category": "kyu",
+      "rank": 1
+    },
+    {
+      "name": "Beginner Student Tanaka",
+      "category": "kyu",
+      "rank": 4
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+// Nafuda Kake Widget JavaScript
+class NafudaKakeWidget {
+    constructor() {
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        try {
+            await this.loadData();
+            this.renderWidget();
+        } catch (error) {
+            console.error('Error initializing Nafuda Kake widget:', error);
+            this.renderError();
+        }
+    }
+
+    async loadData() {
+        try {
+            const response = await fetch('data.json');
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            this.data = await response.json();
+        } catch (error) {
+            console.error('Error loading data:', error);
+            // Fallback data if JSON loading fails
+            this.data = {
+                title: "不動心館",
+                members: [
+                    { name: "Master Tanaka", category: "dan", rank: 5 },
+                    { name: "Sensei Yamamoto", category: "dan", rank: 4 },
+                    { name: "Student Sato", category: "kyu", rank: 1 },
+                    { name: "Student Yamada", category: "kyu", rank: 1 },
+                    { name: "Beginner Tanaka", category: "kyu", rank: 4 }
+                ]
+            };
+        }
+    }
+
+    renderWidget() {
+        this.renderTitle();
+        this.renderMembers();
+    }
+
+    renderTitle() {
+        const titleElement = document.getElementById('dojo-title');
+        if (titleElement && this.data) {
+            titleElement.textContent = this.data.title;
+        }
+    }
+
+    renderMembers() {
+        if (!this.data || !this.data.members) return;
+
+        const danMembers = this.data.members.filter(member => member.category === 'dan');
+        const kyuMembers = this.data.members.filter(member => member.category === 'kyu');
+
+        this.renderMemberGroup('dan-members', danMembers);
+        this.renderMemberGroup('kyu-members', kyuMembers);
+    }
+
+    renderMemberGroup(containerId, members) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        // Sort members by rank (descending for Dan, ascending for Kyu)
+        const sortedMembers = members.sort((a, b) => {
+            if (a.category === 'dan') {
+                return b.rank - a.rank; // Higher Dan ranks first
+            } else {
+                return a.rank - b.rank; // Lower Kyu ranks first
+            }
+        });
+
+        // Group members by rank
+        const groupedMembers = this.groupMembersByRank(sortedMembers);
+
+        // Render each rank group
+        Object.keys(groupedMembers).forEach(rank => {
+            const rankGroup = this.createRankGroup(rank, groupedMembers[rank]);
+            container.appendChild(rankGroup);
+        });
+    }
+
+    groupMembersByRank(members) {
+        return members.reduce((groups, member) => {
+            const rank = member.rank;
+            if (!groups[rank]) {
+                groups[rank] = [];
+            }
+            groups[rank].push(member);
+            return groups;
+        }, {});
+    }
+
+    createRankGroup(rank, members) {
+        const rankGroup = document.createElement('div');
+        rankGroup.className = 'rank-group';
+        
+        const rankTitle = document.createElement('h3');
+        rankTitle.className = 'rank-title';
+        rankTitle.textContent = `${rank}${members[0].category === 'dan' ? ' Dan' : ' Kyu'}`;
+        rankGroup.appendChild(rankTitle);
+
+        const membersContainer = document.createElement('div');
+        membersContainer.className = 'rank-members';
+
+        members.forEach(member => {
+            const memberPlate = this.createMemberPlate(member);
+            membersContainer.appendChild(memberPlate);
+        });
+
+        rankGroup.appendChild(membersContainer);
+        return rankGroup;
+    }
+
+    createMemberPlate(member) {
+        const plate = document.createElement('div');
+        plate.className = `member-plate ${member.category}-${member.rank}`;
+
+        const nameElement = document.createElement('div');
+        nameElement.className = 'member-name';
+        nameElement.textContent = member.name;
+
+        const rankElement = document.createElement('div');
+        rankElement.className = 'member-rank';
+        rankElement.textContent = `${member.rank}${member.category === 'dan' ? ' Dan' : ' Kyu'}`;
+
+        plate.appendChild(nameElement);
+        plate.appendChild(rankElement);
+
+        return plate;
+    }
+
+    renderError() {
+        const titleElement = document.getElementById('dojo-title');
+        if (titleElement) {
+            titleElement.textContent = '不動心館';
+        }
+
+        const danContainer = document.getElementById('dan-members');
+        const kyuContainer = document.getElementById('kyu-members');
+        
+        if (danContainer) {
+            danContainer.innerHTML = '<p style="text-align: center; color: #654321;">Error loading member data</p>';
+        }
+        if (kyuContainer) {
+            kyuContainer.innerHTML = '<p style="text-align: center; color: #654321;">Error loading member data</p>';
+        }
+    }
+}
+
+// Initialize the widget when the DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    new NafudaKakeWidget();
+});
+
+// Export for potential external use
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = NafudaKakeWidget;
+}
