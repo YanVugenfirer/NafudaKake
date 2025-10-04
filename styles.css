@@ -164,6 +164,7 @@ body {
     text-orientation: upright;
     letter-spacing: 0.1em;
     line-height: 1.2;
+    text-transform: uppercase;
 }
 
 /* Grade plaque styling */
