@@ -123,12 +123,7 @@ class NafudaKakeWidget {
         nameElement.className = 'member-name';
         nameElement.textContent = member.name;
 
-        const rankElement = document.createElement('div');
-        rankElement.className = 'member-rank';
-        rankElement.textContent = `${member.rank}${member.category === 'dan' ? ' Dan' : ' Kyu'}`;
-
         plate.appendChild(nameElement);
-        plate.appendChild(rankElement);
 
         return plate;
     }

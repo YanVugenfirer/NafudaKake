@@ -154,16 +154,7 @@ body {
     font-size: 1.1rem;
     font-weight: bold;
     color: #2c1810;
-    margin-bottom: 5px;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
-}
-
-.member-rank {
-    font-size: 0.9rem;
-    color: #654321;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
 /* Rank-specific styling */
@@ -223,10 +214,6 @@ body {
     
     .member-name {
         font-size: 1rem;
-    }
-    
-    .member-rank {
-        font-size: 0.8rem;
     }
 }
 
