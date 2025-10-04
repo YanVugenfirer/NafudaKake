@@ -28,11 +28,27 @@ class NafudaKakeWidget {
             this.data = {
                 title: "不動心館",
                 members: [
-                    { name: "Master Tanaka", category: "dan", rank: 5 },
-                    { name: "Sensei Yamamoto", category: "dan", rank: 4 },
-                    { name: "Student Sato", category: "kyu", rank: 1 },
-                    { name: "Student Yamada", category: "kyu", rank: 1 },
-                    { name: "Beginner Tanaka", category: "kyu", rank: 4 }
+                    { name: "Tanaka", category: "dan", rank: 5 },
+                    { name: "Yamamoto", category: "dan", rank: 4 },
+                    { name: "Suzuki", category: "dan", rank: 4 },
+                    { name: "Watanabe", category: "dan", rank: 3 },
+                    { name: "Ito", category: "dan", rank: 3 },
+                    { name: "Nakamura", category: "dan", rank: 3 },
+                    { name: "Kobayashi", category: "dan", rank: 3 },
+                    { name: "Kato", category: "dan", rank: 2 },
+                    { name: "Saito", category: "dan", rank: 2 },
+                    { name: "Mori", category: "dan", rank: 2 },
+                    { name: "Hayashi", category: "dan", rank: 2 },
+                    { name: "Aoki", category: "dan", rank: 2 },
+                    { name: "Fujita", category: "dan", rank: 1 },
+                    { name: "Matsumoto", category: "dan", rank: 1 },
+                    { name: "Kimura", category: "dan", rank: 1 },
+                    { name: "Ishida", category: "dan", rank: 1 },
+                    { name: "Ogawa", category: "dan", rank: 1 },
+                    { name: "Takahashi", category: "dan", rank: 1 },
+                    { name: "Sato", category: "kyu", rank: 1 },
+                    { name: "Yamada", category: "kyu", rank: 1 },
+                    { name: "Tanaka", category: "kyu", rank: 4 }
                 ]
             };
         }
