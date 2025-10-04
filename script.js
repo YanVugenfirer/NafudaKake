@@ -125,14 +125,14 @@ class NafudaKakeWidget {
         const rankGroup = document.createElement('div');
         rankGroup.className = 'rank-group';
         
-        const rankTitle = document.createElement('h3');
-        rankTitle.className = 'rank-title';
-        rankTitle.textContent = `${rank}${members[0].category === 'dan' ? ' Dan' : ' Kyu'}`;
-        rankGroup.appendChild(rankTitle);
-
         const membersContainer = document.createElement('div');
         membersContainer.className = 'rank-members';
 
+        // Create grade plaque first
+        const gradePlate = this.createGradePlate(rank, members[0].category);
+        membersContainer.appendChild(gradePlate);
+
+        // Add member name plaques
         members.forEach(member => {
             const memberPlate = this.createMemberPlate(member);
             membersContainer.appendChild(memberPlate);
@@ -140,6 +140,19 @@ class NafudaKakeWidget {
 
         rankGroup.appendChild(membersContainer);
         return rankGroup;
+    }
+
+    createGradePlate(rank, category) {
+        const plate = document.createElement('div');
+        plate.className = `member-plate grade-plate ${category}-${rank}`;
+
+        const gradeElement = document.createElement('div');
+        gradeElement.className = 'member-name';
+        gradeElement.textContent = `${rank} ${category.toUpperCase()}`;
+
+        plate.appendChild(gradeElement);
+
+        return plate;
     }
 
     createMemberPlate(member) {

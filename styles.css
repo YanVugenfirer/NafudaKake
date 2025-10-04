@@ -157,7 +157,14 @@ body {
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
 }
 
-/* All plaques have the same background - no rank-specific styling */
+/* Grade plaque styling */
+.grade-plate {
+    background: linear-gradient(135deg, #f0e6d2 0%, #e8dcc7 50%, #e0d2bc 100%);
+    border: 3px solid #654321;
+    font-weight: bold;
+}
+
+/* All other plaques have the same background - no rank-specific styling */
 
 /* Responsive design */
 @media (max-width: 768px) {
