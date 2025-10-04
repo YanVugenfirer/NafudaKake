@@ -130,7 +130,7 @@ body {
 
 /* Individual name plate (Nafuda) */
 .member-plate {
-    background: linear-gradient(145deg, #f4e4bc 0%, #e6d3a3 100%);
+    background: linear-gradient(135deg, #f5f0e8 0%, #ede4d3 50%, #e6dcc7 100%);
     border: 3px solid #8b4513;
     border-radius: 8px;
     padding: 15px 20px;
@@ -157,36 +157,7 @@ body {
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
 }
 
-/* Rank-specific styling */
-.member-plate.dan-5 {
-    background: linear-gradient(145deg, #ffd700 0%, #ffed4e 100%);
-    border-color: #b8860b;
-}
-
-.member-plate.dan-4 {
-    background: linear-gradient(145deg, #c0c0c0 0%, #e8e8e8 100%);
-    border-color: #808080;
-}
-
-.member-plate.dan-3 {
-    background: linear-gradient(145deg, #cd7f32 0%, #daa520 100%);
-    border-color: #8b4513;
-}
-
-.member-plate.dan-2,
-.member-plate.dan-1 {
-    background: linear-gradient(145deg, #f4e4bc 0%, #e6d3a3 100%);
-}
-
-.member-plate.kyu-1 {
-    background: linear-gradient(145deg, #e6f3ff 0%, #cce7ff 100%);
-    border-color: #4682b4;
-}
-
-.member-plate.kyu-4 {
-    background: linear-gradient(145deg, #f0f0f0 0%, #d3d3d3 100%);
-    border-color: #a9a9a9;
-}
+/* All plaques have the same background - no rank-specific styling */
 
 /* Responsive design */
 @media (max-width: 768px) {
