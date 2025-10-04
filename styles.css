@@ -144,7 +144,7 @@ body {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     position: relative;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
 }
 
