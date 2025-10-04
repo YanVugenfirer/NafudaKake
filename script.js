@@ -135,11 +135,26 @@ class NafudaKakeWidget {
             }
         });
 
-        // Render each rank group in reverse order
+        // Create single container for all plaques
+        const membersContainer = document.createElement('div');
+        membersContainer.className = 'rank-members';
+
+        // Render all plaques in order
         rankKeys.forEach(rank => {
-            const rankGroup = this.createRankGroup(rank, groupedMembers[rank]);
-            container.appendChild(rankGroup);
+            const members = groupedMembers[rank];
+            
+            // Add grade plaque
+            const gradePlate = this.createGradePlate(rank, members[0].category);
+            membersContainer.appendChild(gradePlate);
+
+            // Add member name plaques
+            members.forEach(member => {
+                const memberPlate = this.createMemberPlate(member);
+                membersContainer.appendChild(memberPlate);
+            });
         });
+
+        container.appendChild(membersContainer);
     }
 
     groupMembersByRank(members) {
