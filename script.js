@@ -76,8 +76,19 @@ class NafudaKakeWidget {
         // Group members by rank
         const groupedMembers = this.groupMembersByRank(sortedMembers);
 
-        // Render each rank group
-        Object.keys(groupedMembers).forEach(rank => {
+        // Get rank keys and sort them properly for display
+        const rankKeys = Object.keys(groupedMembers).sort((a, b) => {
+            const aNum = parseInt(a);
+            const bNum = parseInt(b);
+            if (members[0].category === 'dan') {
+                return bNum - aNum; // Higher Dan ranks first
+            } else {
+                return aNum - bNum; // Lower Kyu ranks first
+            }
+        });
+
+        // Render each rank group in reverse order
+        rankKeys.forEach(rank => {
             const rankGroup = this.createRankGroup(rank, groupedMembers[rank]);
             container.appendChild(rankGroup);
         });
