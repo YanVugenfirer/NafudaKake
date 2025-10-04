@@ -134,14 +134,18 @@ body {
     background: linear-gradient(135deg, #f5f0e8 0%, #ede4d3 50%, #e6dcc7 100%);
     border: 3px solid #8b4513;
     border-radius: 8px;
-    padding: 15px 20px;
+    padding: 20px 12px;
     text-align: center;
-    min-width: 180px;
+    width: 50px;
+    height: var(--plaque-height, 120px);
     box-shadow: 
         0 4px 8px rgba(0, 0, 0, 0.2),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .member-plate:hover {
@@ -156,6 +160,10 @@ body {
     font-weight: bold;
     color: #2c1810;
     text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
 }
 
 /* Grade plaque styling */
@@ -186,8 +194,9 @@ body {
     }
     
     .member-plate {
-        min-width: 140px;
-        padding: 12px 15px;
+        width: 45px;
+        height: calc(var(--plaque-height, 120px) * 0.83);
+        padding: 15px 10px;
     }
     
     .member-name {
@@ -214,7 +223,8 @@ body {
     }
     
     .member-plate {
-        min-width: auto;
-        width: 100%;
+        width: 40px;
+        height: calc(var(--plaque-height, 120px) * 0.67);
+        padding: 12px 8px;
     }
 }

@@ -72,8 +72,40 @@ class NafudaKakeWidget {
         const danMembers = this.data.members.filter(member => member.category === 'dan');
         const kyuMembers = this.data.members.filter(member => member.category === 'kyu');
 
+        // Calculate optimal plaque height based on longest text
+        this.calculateOptimalPlaqueHeight();
+
         this.renderMemberGroup('dan-members', danMembers);
         this.renderMemberGroup('kyu-members', kyuMembers);
+    }
+
+    calculateOptimalPlaqueHeight() {
+        // Get all text that will be displayed
+        const allTexts = [];
+        
+        // Add grade texts
+        const uniqueRanks = [...new Set(this.data.members.map(m => m.rank))];
+        uniqueRanks.forEach(rank => {
+            const category = this.data.members.find(m => m.rank === rank).category;
+            allTexts.push(`${rank} ${category.toUpperCase()}`);
+        });
+        
+        // Add member names
+        this.data.members.forEach(member => {
+            allTexts.push(member.name);
+        });
+
+        // Find the longest text
+        const longestText = allTexts.reduce((a, b) => a.length > b.length ? a : b);
+        
+        // Calculate height based on text length and character height
+        const charHeight = 20; // Approximate character height in pixels
+        const padding = 40; // Top and bottom padding
+        const minHeight = 80; // Minimum height
+        const calculatedHeight = Math.max(minHeight, longestText.length * charHeight + padding);
+        
+        // Apply the calculated height to CSS
+        document.documentElement.style.setProperty('--plaque-height', `${calculatedHeight}px`);
     }
 
     renderMemberGroup(containerId, members) {
